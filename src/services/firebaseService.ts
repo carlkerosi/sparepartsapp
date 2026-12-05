@@ -76,7 +76,12 @@ export function subscribeParts(
 
   return onSnapshot(
     colRef,
+    { includeMetadataChanges: true },
     (snapshot) => {
+      if (snapshot.empty && snapshot.metadata.fromCache) {
+        return;
+      }
+
       if (snapshot.empty) {
         onUpdate([]);
         return;

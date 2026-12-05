@@ -1258,11 +1258,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
 
           {/* ============================================================= */}
-          {/* 6. CLEAR INVENTORY & DEMO DATA                                */}
+          {/* 6. CLEAR INVENTORY DATA                                       */}
           {/* ============================================================= */}
           <div className="pt-3 border-t border-slate-200">
             <span className="block font-semibold text-rose-700 mb-1">
-              Clear All Inventory & Demo Records
+              Clear All Inventory Records
             </span>
             <p className="text-[11px] text-slate-500 mb-2">
               Remove all spare parts, suppliers, sales records, and stock movements to start with a clean, empty inventory for entering your actual data. Store credentials, Paybill settings, and admin logins are preserved.

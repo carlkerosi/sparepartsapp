@@ -157,8 +157,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <div className="text-base sm:text-lg font-black text-slate-900 font-mono tabular-nums leading-none">
               {formatCurrency(part.retailPriceInc, currencySymbol)}
             </div>
-            <div className="text-[10px] text-slate-500 mt-1">
-              {isOutOfStock ? 'Currently out of stock' : 'Ready for Nairobi dispatch'}
+            <div className={`text-[10px] mt-1 font-medium ${isOutOfStock ? 'text-slate-400' : 'text-emerald-700'}`}>
+              {isOutOfStock ? 'Currently out of stock' : 'Genuine OEM · Ready to Fit'}
             </div>
           </div>
 
@@ -181,7 +181,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             ) : (
               <>
                 <ShoppingBag className="w-3.5 h-3.5" />
-                <span>Add</span>
+                <span>{isOutOfStock ? 'Sold Out' : 'Buy Now'}</span>
               </>
             )}
           </button>

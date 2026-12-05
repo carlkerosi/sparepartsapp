@@ -67,7 +67,7 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
       setPasswordInput('');
       onUnlock(targetAccount);
     } else {
-      setError(`Incorrect password for ${targetAccount?.displayName || 'Admin'}. (Default: Panzer@Admin2026)`);
+      setError(`Incorrect password for ${targetAccount?.displayName || 'Admin'}.`);
     }
   };
 
@@ -78,7 +78,7 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
       setInputCode('');
       onUnlock(adminAccounts[0]);
     } else {
-      setError('Incorrect master code. Enter default code "1234".');
+      setError('Incorrect administrator access code.');
     }
   };
 
@@ -148,7 +148,7 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
 
           <h3 className="text-lg font-bold text-slate-900">Panzer Administrator Portal</h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            Range Rover parts inventory management, landed cost ledger, and M-Pesa order dispatch.
+            Range Rover parts inventory management and M-Pesa order dispatch.
           </p>
 
           {/* Mode Switcher Tabs */}
@@ -187,7 +187,7 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
               }`}
             >
               <KeyRound className="w-3.5 h-3.5" />
-              <span>PIN (1234)</span>
+              <span>Passcode</span>
             </button>
           </div>
         </div>
@@ -243,9 +243,6 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
                 <label className="block text-xs font-semibold text-slate-700">
                   Account Password
                 </label>
-                <span className="text-[11px] text-slate-400 font-mono">
-                  Default: <strong className="text-slate-800">Panzer@Admin2026</strong>
-                </span>
               </div>
               <div className="relative">
                 <input
@@ -284,19 +281,6 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
               >
                 <span>Unlock Portal</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            {/* Quick 1-click test button */}
-            <div className="pt-1 text-center">
-              <button
-                type="button"
-                onClick={() => {
-                  setPasswordInput('Panzer@Admin2026');
-                }}
-                className="text-[11px] text-emerald-700 hover:underline font-mono cursor-pointer"
-              >
-                Auto-fill default password (Panzer@Admin2026)
               </button>
             </div>
           </form>
@@ -378,7 +362,7 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
           <form onSubmit={handlePinSubmit} className="p-6 space-y-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Master Recovery PIN
+                Staff Access Code
               </label>
               <input
                 type="password"
@@ -388,13 +372,9 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
                   setInputCode(e.target.value);
                   if (error) setError(null);
                 }}
-                placeholder="Enter access code (Default: 1234)"
+                placeholder="Enter access code"
                 className="w-full text-sm font-mono tracking-widest text-center py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-slate-900"
               />
-              <div className="flex items-center gap-1.5 mt-2 text-[11px] text-slate-400">
-                <KeyRound className="w-3.5 h-3.5" />
-                <span>Default master code is <strong className="text-slate-700 font-mono">1234</strong></span>
-              </div>
             </div>
 
             <div className="flex gap-2 pt-1">
@@ -430,9 +410,9 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
         <div className="px-6 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
           <div className="flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span>Panzer Autoparts Secure Staff Gateway</span>
+            <span>Panzer Autoparts Staff Gateway</span>
           </div>
-          <span className="font-mono text-slate-400">Double-click logo anytime</span>
+          <span className="font-mono text-slate-400">Authorized Access</span>
         </div>
       </div>
     </div>

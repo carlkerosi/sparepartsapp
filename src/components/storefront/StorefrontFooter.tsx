@@ -84,22 +84,15 @@ export const StorefrontFooter: React.FC<StorefrontFooterProps> = ({
             </ul>
           </div>
 
-          {/* Col 4: Admin Portal Link */}
+          {/* Col 4: Delivery & Warranty */}
           <div className="space-y-2">
-            <h4 className="text-white font-semibold text-xs tracking-wider uppercase">Staff & Inventory Portal</h4>
+            <h4 className="text-white font-semibold text-xs tracking-wider uppercase">Dispatch &amp; Warranty</h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Authorized warehouse personnel can access back-office Range Rover inventory, stock valuations, and sales ledgers.
+              Same-day Nairobi Industrial Area pickup and express courier dispatch across Kenya. All OEM &amp; Tier-1 parts include manufacturer warranty and official KRA tax receipts.
             </p>
-            <button
-              onClick={onOpenAdmin}
-              className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg transition-colors cursor-pointer text-xs"
-            >
-              <Lock className="w-3.5 h-3.5" />
-              <span>Admin Inventory Portal</span>
-            </button>
-            <span className="block text-[10px] text-slate-500 mt-1">
-              Double-click the logo on any page to enter PIN (1234)
-            </span>
+            <div className="pt-1 text-[11px] text-slate-300 font-medium">
+              Lipa na M-Pesa Paybill <span className="font-mono text-emerald-400">{settings.mpesaPaybillNumber || '522522'}</span>
+            </div>
           </div>
         </div>
 
@@ -115,12 +108,13 @@ export const StorefrontFooter: React.FC<StorefrontFooterProps> = ({
             </span>
             <span aria-hidden="true" className="text-slate-700">·</span>
             <span>Registered Automotive Importer</span>
-            <span aria-hidden="true" className="text-slate-700">·</span>
             <button
+              type="button"
               onClick={onOpenAdmin}
-              className="text-slate-400 hover:text-white transition-colors cursor-pointer"
+              aria-label="Staff Login"
+              className="p-1.5 text-slate-600 hover:text-slate-300 transition-colors cursor-pointer rounded"
             >
-              Admin Access (1234)
+              <Lock className="w-3 h-3" />
             </button>
           </div>
         </div>

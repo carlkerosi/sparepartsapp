@@ -227,8 +227,17 @@ export default function App() {
       setCurrentCustomer(customer);
     });
 
+    const checkAdminHash = () => {
+      if (window.location.hash === '#admin') {
+        setIsAdminAccessModalOpen(true);
+      }
+    };
+    checkAdminHash();
+    window.addEventListener('hashchange', checkAdminHash);
+
     return () => {
       clearTimeout(loadingFallbackTimer);
+      window.removeEventListener('hashchange', checkAdminHash);
       unsubSuppliers();
       unsubParts();
       unsubSales();

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShoppingBag, Search, Shield, UserCheck, Package } from 'lucide-react';
+import { ShoppingBag, Search, UserCheck, Package } from 'lucide-react';
 import { CustomerProfile } from '../../types/inventory';
 
 interface StorefrontHeaderProps {
@@ -49,7 +49,7 @@ export const StorefrontHeader: React.FC<StorefrontHeaderProps> = ({
             <div className="flex items-center gap-2 shrink-0 min-w-0">
               <button
                 onDoubleClick={onDoubleClickLogo}
-                title="Panzer Autoparts Limited - Double-click logo for Admin Inventory & Costing"
+                title="Panzer Autoparts Limited"
                 className="flex items-center gap-2 sm:gap-2.5 text-left group cursor-pointer focus:outline-none min-w-0"
               >
                 <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-xs sm:text-sm tracking-wider shadow-xs transition-transform group-hover:scale-105 shrink-0">
@@ -61,7 +61,7 @@ export const StorefrontHeader: React.FC<StorefrontHeaderProps> = ({
                     <span className="hidden sm:inline">Panzer Autoparts Limited</span>
                   </span>
                   <span className="hidden sm:block text-[10px] text-slate-400 group-hover:text-slate-600 transition-colors">
-                    Nairobi, Kenya · Double-click for Admin
+                    Nairobi, Kenya · Genuine Range Rover Spares
                   </span>
                 </div>
               </button>
@@ -154,16 +154,6 @@ export const StorefrontHeader: React.FC<StorefrontHeaderProps> = ({
                     {cartItemCount}
                   </span>
                 )}
-              </button>
-
-              {/* Discreet Admin shortcut button */}
-              <button
-                onClick={onDoubleClickLogo}
-                title="Admin Inventory Portal (Access Code Required)"
-                className="min-w-[40px] min-h-[40px] flex items-center justify-center text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer shrink-0"
-                aria-label="Admin Portal"
-              >
-                <Shield className="w-4 h-4" />
               </button>
             </div>
           </div>
